@@ -1,3 +1,15 @@
+server:
+  port: ${SERVER_PORT:}
 spring:
   application:
-    name: slowdive-backend
+    name: ${APPLICATION_NAME:slowdive-backend}
+  datasource:
+    driver-class-name: org.postgresql.Driver
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/slowdive_db}
+    username: ${DB_USERNAME:}
+    password: ${DB_PASSWORD:}
+  liquibase:
+    change-log: classpath:liquibase/changelog.xml
+jwt:
+  expiration: ${JWT_EXPIRATION:}
+  secret: ${JWT_SECRET:}
