@@ -22,6 +22,11 @@ dist/
 # Maven
 target/
 dist/
+mvnw
+maven-wrapper.properties
+mvnw.cmd
+HELP.md
+.gitattributes
 
 # JetBrains IDE
 .idea/
