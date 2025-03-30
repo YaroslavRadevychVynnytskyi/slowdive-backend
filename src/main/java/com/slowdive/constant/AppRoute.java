@@ -10,4 +10,6 @@ public class AppRoute {
 
     public static final String USER = API_V1 + "/users";
     public static final String AUTHENTICATION = API_V1 + "/auth";
+    public static final String GENRE = API_V1 + "/genres";
+    public static final String ARTISTS = API_V1 + "/artists";
 }

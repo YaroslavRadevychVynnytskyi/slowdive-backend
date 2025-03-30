@@ -14,6 +14,7 @@ import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
+import org.springframework.web.multipart.MaxUploadSizeExceededException;
 
 import java.io.IOException;
 import java.util.Locale;
@@ -42,6 +43,12 @@ public class GlobalExceptionHandler {
         log.warn("Validation exception occurred: {}", ex.getMessage());
 
         return new ApiExceptionResponse(ErrorCode.VALIDATION_ERROR, ex.getBindingResult().getAllErrors().getFirst().getDefaultMessage());
+    }
+
+    @ExceptionHandler(MaxUploadSizeExceededException.class)
+    public ApiExceptionResponse handleMaxUploadSizeExceededException(MaxUploadSizeExceededException ex) {
+        log.warn("File upload size exceeded: {}", ex.getMessage());
+        return new ApiExceptionResponse(ErrorCode.FILE_TOO_LARGE, "File is too large");
     }
 
     public void handleExceptionManually(HttpServletResponse response, Exception e) throws IOException {
