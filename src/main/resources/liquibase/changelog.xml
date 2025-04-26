@@ -5,9 +5,21 @@
         xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
 		http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-2.0.xsd">
 
-    <changeSet id="01-users" author="system">
-        <sqlFile path="liquibase/sql/01-users.sql" splitStatements="false"/>
-        <comment>Create role enum and users table</comment>
+    <changeSet id="01-init" author="system">
+        <sqlFile path="liquibase/sql/01-init.sql" splitStatements="false"/>
+        <comment>Database init</comment>
+    </changeSet>
+    <changeSet id="02-genre" author="system">
+        <sqlFile path="liquibase/sql/02-genre.sql" splitStatements="false"/>
+        <comment>Insert genres</comment>
+    </changeSet>
+    <changeSet id="03-artist" author="system">
+        <sqlFile path="liquibase/sql/03-artist.sql" splitStatements="false"/>
+        <comment>Insert artists</comment>
+    </changeSet>
+    <changeSet id="04-user" author="system">
+        <sqlFile path="liquibase/sql/04-user.sql" splitStatements="false"/>
+        <comment>Insert default user</comment>
     </changeSet>
 
 </databaseChangeLog>
