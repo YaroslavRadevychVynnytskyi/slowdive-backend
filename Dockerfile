@@ -1,7 +1,7 @@
 FROM eclipse-temurin:21-jdk-alpine as build
 WORKDIR /app
 COPY . .
-RUN chmod +x ./mvnw && ./mvnw package -DskipTests
+RUN apk add --no-cache maven && mvn package -DskipTests
 
 FROM eclipse-temurin:21-jre-alpine
 WORKDIR /app
