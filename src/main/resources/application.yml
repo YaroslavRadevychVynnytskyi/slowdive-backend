@@ -16,3 +16,12 @@ spring:
 jwt:
   expiration: ${JWT_EXPIRATION:}
   secret: ${JWT_SECRET:}
+
+spotify:
+  client:
+    id: ${SPOTIFY_CLIENT_ID:}
+    secret: ${SPOTIFY_CLIENT_SECRET:}
+  api:
+    url: https://api.spotify.com/v1
+  auth:
+    url: https://accounts.spotify.com/api/token
