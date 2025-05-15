@@ -12,6 +12,13 @@ spring:
     change-log: classpath:liquibase/changelog.xml
   jpa:
     show-sql: true
+  ai:
+    anthropic:
+      api-key: ${ANTHROPIC-KEY:}
+      chat:
+        options:
+          model: claude-3-7-sonnet-20250219
+
 
 jwt:
   expiration: ${JWT_EXPIRATION:}
