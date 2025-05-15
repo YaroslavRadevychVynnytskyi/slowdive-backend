@@ -17,4 +17,5 @@ public class ErrorCode {
     public static final String EXISTING_FAVOURITE_ARTIST = "existing_favourite_artists";
     public static final String NON_EXISTING_GENRE = "non_existing_genre";
     public static final String FILE_TOO_LARGE = "file_too_large";
+    public static final String TRACK_SEARCH_ERROR = "track_search_error";
 }
