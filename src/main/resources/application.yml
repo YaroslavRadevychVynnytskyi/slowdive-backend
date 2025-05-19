@@ -19,6 +19,12 @@ spring:
         options:
           model: claude-3-7-sonnet-20250219
 
+async:
+  executor:
+    core-pool-size: 3
+    max-pool-size: 5
+    keep-alive-seconds: 60
+    queue-capacity: 10
 
 jwt:
   expiration: ${JWT_EXPIRATION:}
