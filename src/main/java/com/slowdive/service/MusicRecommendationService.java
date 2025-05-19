@@ -9,7 +9,6 @@ import com.slowdive.domain.dto.response.MusicRecommendationResponse;
 import com.slowdive.domain.dto.response.UserProfileResponse;
 import com.slowdive.domain.exception.ErrorCode;
 import com.slowdive.domain.exception.LocalException;
-import jakarta.annotation.PreDestroy;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.ai.chat.model.ChatModel;
@@ -28,9 +27,6 @@ import java.util.List;
 import java.util.Map;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.ExecutorService;
-import java.util.concurrent.LinkedBlockingQueue;
-import java.util.concurrent.ThreadPoolExecutor;
-import java.util.concurrent.TimeUnit;
 
 @Slf4j
 @Service
@@ -40,13 +36,7 @@ public class MusicRecommendationService {
     private final SpotifyClient spotifyClient;
     private final UserService userService;
     private final ChatModel chatModel;
-    private final ExecutorService executorService = new ThreadPoolExecutor(
-            3,
-            5,
-            60, TimeUnit.SECONDS,
-            new LinkedBlockingQueue<>(10),
-            new ThreadPoolExecutor.CallerRunsPolicy()
-    );
+    private final ExecutorService executorService;
 
     @Value("classpath:/prompts/music-recommendation.st")
     private Resource musicRecommendationPrompt;
@@ -96,8 +86,7 @@ public class MusicRecommendationService {
                 allFutures.add(future);
             }
         });
-        CompletableFuture.allOf(allFutures.toArray(new CompletableFuture[0]))
-                .join();
+        CompletableFuture.allOf(allFutures.toArray(new CompletableFuture[0])).join();
         return songIdsByMood;
     }
 
@@ -110,16 +99,4 @@ public class MusicRecommendationService {
         }
     }
 
-    @PreDestroy
-    public void shutdown() {
-        executorService.shutdown();
-        try {
-            if (!executorService.awaitTermination(5, TimeUnit.SECONDS)) {
-                executorService.shutdownNow();
-            }
-        } catch (InterruptedException e) {
-            executorService.shutdownNow();
-            Thread.currentThread().interrupt();
-        }
-    }
 }
