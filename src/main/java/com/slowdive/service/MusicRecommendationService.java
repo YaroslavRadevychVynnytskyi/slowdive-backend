@@ -50,7 +50,7 @@ public class MusicRecommendationService {
         return new MusicRecommendationResponse(songIdsByMood);
     }
 
-    private ChatMusicRecommendation getAIMusicRecommendation(UserProfileResponse userInfo, MusicRecommendationRequest request) {
+    public ChatMusicRecommendation getAIMusicRecommendation(UserProfileResponse userInfo, MusicRecommendationRequest request) {
         var outputConverter = new BeanOutputConverter<>(ChatMusicRecommendation.class);
 
         PromptTemplate promptTemplate = new PromptTemplate(musicRecommendationPrompt);
@@ -69,7 +69,7 @@ public class MusicRecommendationService {
         return outputConverter.convert(rawResult);
     }
 
-    private Map<String, List<String>> getTrackSpotifyIds(Map<String, List<String>> musicRecommendationMap) {
+    public Map<String, List<String>> getTrackSpotifyIds(Map<String, List<String>> musicRecommendationMap) {
         Map<String, List<String>> songIdsByMood = new HashMap<>();
         List<CompletableFuture<Void>> allFutures = new ArrayList<>();
 
