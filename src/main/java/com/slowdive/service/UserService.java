@@ -102,29 +102,6 @@ public class UserService extends BaseUserService {
         return userMapper.userToUserProfileResponse(userRepository.save(user));
     }
 
-    private UserEntity getUserById(UUID userId) {
-        return userRepository.findById(userId).orElseThrow(() ->
-                new LocalException(ErrorCode.RECORD_NOT_FOUND));
-    }
-
-    private void validateExistingFavouriteArtist(List<ArtistEntity> existingFavouriteArtists, ArtistEntity newFavouriteArtist) {
-        if (existingFavouriteArtists.contains(newFavouriteArtist)) {
-            throw new LocalException(ErrorCode.EXISTING_FAVOURITE_ARTIST);
-        }
-    }
-
-    private void validateExistingFavouriteGenres(List<GenreEntity> existingFavouriteGenres, GenreEntity newFavouriteGenre) {
-        if (existingFavouriteGenres.contains(newFavouriteGenre)) {
-            throw new LocalException(ErrorCode.EXISTING_FAVOURITE_GENRE);
-        }
-    }
-
-    private void validateExistingUsernameOrPassword(String username, String email) {
-        if (userRepository.countByUsernameOrEmail(username, email) > 0) {
-            throw new LocalException(ErrorCode.EXISTING_USERNAME_OR_EMAIL);
-        }
-    }
-
     @Transactional
     public boolean updateAvatar(UUID userId, MultipartFile avatarFile) {
         validateFileInput(avatarFile);
@@ -161,5 +138,28 @@ public class UserService extends BaseUserService {
                 (String) avatar[2],
                 (Long) avatar[3]
         );
+    }
+
+    private UserEntity getUserById(UUID userId) {
+        return userRepository.findById(userId).orElseThrow(() ->
+                new LocalException(ErrorCode.RECORD_NOT_FOUND));
+    }
+
+    private void validateExistingFavouriteArtist(List<ArtistEntity> existingFavouriteArtists, ArtistEntity newFavouriteArtist) {
+        if (existingFavouriteArtists.contains(newFavouriteArtist)) {
+            throw new LocalException(ErrorCode.EXISTING_FAVOURITE_ARTIST);
+        }
+    }
+
+    private void validateExistingFavouriteGenres(List<GenreEntity> existingFavouriteGenres, GenreEntity newFavouriteGenre) {
+        if (existingFavouriteGenres.contains(newFavouriteGenre)) {
+            throw new LocalException(ErrorCode.EXISTING_FAVOURITE_GENRE);
+        }
+    }
+
+    private void validateExistingUsernameOrPassword(String username, String email) {
+        if (userRepository.countByUsernameOrEmail(username, email) > 0) {
+            throw new LocalException(ErrorCode.EXISTING_USERNAME_OR_EMAIL);
+        }
     }
 }
