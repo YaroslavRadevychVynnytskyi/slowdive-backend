@@ -7,6 +7,7 @@ import com.slowdive.domain.dto.payload.UserPayload;
 import com.slowdive.domain.dto.request.MusicRecommendationRequest;
 import com.slowdive.domain.dto.response.MusicRecommendationResponse;
 import com.slowdive.domain.dto.response.UserProfileResponse;
+import com.slowdive.domain.dto.spotify.Track;
 import com.slowdive.domain.exception.ErrorCode;
 import com.slowdive.domain.exception.LocalException;
 import lombok.RequiredArgsConstructor;
@@ -22,9 +23,11 @@ import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.Comparator;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.ExecutorService;
 
@@ -92,7 +95,14 @@ public class MusicRecommendationService {
 
     private String searchTrack(String trackName) {
         try {
-            return spotifyClient.search(trackName, "track").tracks().getItems().getFirst().getId();
+            return spotifyClient.search(trackName, "track")
+                    .tracks()
+                    .getItems()
+                    .stream()
+                    .filter(Objects::nonNull)
+                    .max(Comparator.comparing(Track::getPopularity))
+                    .orElseThrow(() -> new LocalException(ErrorCode.TRACK_SEARCH_ERROR))
+                    .getId();
         } catch (Exception e) {
             log.error("Error searching for track: {}", trackName, e);
             throw new LocalException(ErrorCode.TRACK_SEARCH_ERROR);

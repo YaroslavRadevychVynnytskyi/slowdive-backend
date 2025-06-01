@@ -38,3 +38,4 @@ spotify:
     url: https://api.spotify.com/v1
   auth:
     url: https://accounts.spotify.com/api/token
+  response-limit: ${SPOTIFY_RESPONSE_LIMIT:}

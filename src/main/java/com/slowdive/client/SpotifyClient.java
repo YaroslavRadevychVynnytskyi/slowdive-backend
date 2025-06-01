@@ -31,6 +31,9 @@ public class SpotifyClient {
     @Value("${spotify.auth.url}")
     private String authUrl;
 
+    @Value("${spotify.response-limit}")
+    private Integer responseLimit;
+
     private final RestClient restClient;
 
     private String accessToken;
@@ -39,7 +42,7 @@ public class SpotifyClient {
     public SpotifySearchResponse search(String query, String type) {
         ensureValidToken();
         return restClient.get()
-                .uri(String.format("%s/search?q=%s&type=%s&limit=%s", apiUrl, query, type, 4))
+                .uri(String.format("%s/search?q=%s&type=%s&limit=%s", apiUrl, query, type, responseLimit))
                 .header("Authorization", "Bearer " + accessToken)
                 .retrieve()
                 .body(SpotifySearchResponse.class);
