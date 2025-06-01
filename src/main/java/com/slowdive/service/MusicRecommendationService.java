@@ -36,6 +36,8 @@ import java.util.concurrent.ExecutorService;
 @RequiredArgsConstructor
 public class MusicRecommendationService {
 
+    private static final int MAX_RECOMMENDATION_HISTORY_LENGTH = 3000;
+
     private final SpotifyClient spotifyClient;
     private final UserService userService;
     private final ChatModel chatModel;
@@ -43,6 +45,8 @@ public class MusicRecommendationService {
 
     @Value("classpath:/prompts/music-recommendation.st")
     private Resource musicRecommendationPrompt;
+
+    private final StringBuilder recommendationHistory = new StringBuilder();
 
     public MusicRecommendationResponse getMusicRecommendation(UserPayload userPayload, MusicRecommendationRequest request) {
         var userInfo = userService.getUserProfileInfo(userPayload.getId());
@@ -61,14 +65,16 @@ public class MusicRecommendationService {
                 RecommendationConstants.STEPS_COUNT, request.steps(),
                 RecommendationConstants.HEART_RATE, request.heartRate(),
                 RecommendationConstants.OXYGEN_SATURATION, request.oxygenSaturation(),
-                RecommendationConstants.FAVOURITE_ARTISTS, userInfo.favouriteArtists(),
-                RecommendationConstants.FAVOURITE_GENRES, userInfo.favouriteGenres(),
+                RecommendationConstants.FAVOURITE_ARTISTS, String.join(", ", userInfo.favouriteArtists()),
+                RecommendationConstants.FAVOURITE_GENRES, String.join(", ", userInfo.favouriteGenres()),
+                RecommendationConstants.PREVIOUS_RECOMMENDATION, recommendationHistory.toString(),
                 RecommendationConstants.FORMAT, outputConverter.getFormat()
         ));
 
         Generation generation = chatModel.call(prompt).getResult();
         String rawResult = generation.getOutput().getText();
         log.debug("Received music recommendation from AI: {} for user: {}", rawResult, userInfo.username());
+        updateRecommendationHistory(rawResult);
         return outputConverter.convert(rawResult);
     }
 
@@ -106,6 +112,13 @@ public class MusicRecommendationService {
         } catch (Exception e) {
             log.error("Error searching for track: {}", trackName, e);
             throw new LocalException(ErrorCode.TRACK_SEARCH_ERROR);
+        }
+    }
+
+    private void updateRecommendationHistory(String newRecommendation) {
+        recommendationHistory.append("\n").append(newRecommendation);
+        if (recommendationHistory.length() > MAX_RECOMMENDATION_HISTORY_LENGTH * 2) {
+            recommendationHistory.delete(0, recommendationHistory.length() - MAX_RECOMMENDATION_HISTORY_LENGTH);
         }
     }
 
