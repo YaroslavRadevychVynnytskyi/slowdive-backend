@@ -1,29 +1,37 @@
-# README #
+## Slowdive Backend
 
-This README would normally document whatever steps are necessary to get your application up and running.
+Spring Boot 3 application for music discovery and recommendations. Exposes REST APIs for authentication, artists/genres management, and AI-powered music recommendations (Anthropic) with data from Spotify.
 
-### What is this repository for? ###
+### Tech stack
+- **Java 21**, **Spring Boot 3** (Web, Validation, Security, Data JPA)
+- **PostgreSQL** with **Liquibase** migrations
+- **JWT** auth, **MapStruct**, **Lombok**, **springdoc-openapi**
+- Optional: **Spring AI Anthropic** integration
 
-* Quick summary
-* Version
-* [Learn Markdown](https://bitbucket.org/tutorials/markdowndemo)
+### Prerequisites
+- JDK 21
+- Maven 3.9+
+- PostgreSQL database
 
-### How do I get set up? ###
+### Quick start (local)
+1) Set required environment variables (examples):
+   - `SERVER_PORT=8080`
+   - `APPLICATION_NAME=slowdive-backend`
+   - `DB_URL=jdbc:postgresql://<host>:<port>/<db>`
+   - `DB_USERNAME=<user>`
+   - `DB_PASSWORD=<password>`
+   - `JWT_SECRET=<long-random-string>`
+   - `JWT_EXPIRATION=3600000`
+   - Spotify: `SPOTIFY_CLIENT_ID=<id>`, `SPOTIFY_CLIENT_SECRET=<secret>`
+   - Anthropic (recommended var that Spring maps): `SPRING_AI_ANTHROPIC_API_KEY=<key>`
 
-* Summary of set up
-* Configuration
-* Dependencies
-* Database configuration
-* How to run tests
-* Deployment instructions
+2) Build and run:
+```bash
+mvn clean package
+java -jar target/slowdive-backend-0.0.1-SNAPSHOT.jar
+```
 
-### Contribution guidelines ###
+Liquibase will apply migrations automatically on startup.
 
-* Writing tests
-* Code review
-* Other guidelines
-
-### Who do I talk to? ###
-
-* Repo owner or admin
-* Other community or team contact
+### API docs
+Swagger UI: `http://localhost:8080/swagger-ui/index.html`
